@@ -165,6 +165,23 @@
   white-space: nowrap;
 }
 
+/* A digit that changes during the count-up (js/hero.js): the new one rolls up from below,
+   the old one rises out of the same slot. Same width as the digit, so nothing moves. */
+.sr-ch {
+  display: inline-block;
+  position: relative;
+}
+
+.sr-ch-in {
+  display: inline-block;
+}
+
+.sr-ch-out {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 .sr-stat-label {
   font-size: 13px;
   line-height: 1.35;

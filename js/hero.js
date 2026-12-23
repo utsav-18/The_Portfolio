@@ -2,8 +2,10 @@
    HOME HERO
    1. Types the search text in 1.2s, then fades in the photo and card (.sr-in).
       Desktop: the results row appears with the card. Phones: after the photo, the four
-      number cards appear 0.1s apart. The numbers show lower values, wait 2s, then step
-      up together to their finals: 10 steps, 0.5s apart. Everything runs once per page load.
+      number cards appear 0.1s apart. The numbers show lower values, wait 1s, then go up
+      one box at a time, following the UPDATES list below (about 15s in all), and stop on
+      their finals. Paused while the tab is hidden; jumps to the finals if the hero is
+      scrolled off screen. Everything runs once per page load.
    2. On phones, keeps the floating WhatsApp button hidden while the hero is on screen.
 ================================ */
 (function () {
@@ -15,88 +17,133 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ----- Count-up for the results row -----
-  // Speed: change these three.
-  const WAIT_MS = 2000;    // the start values stay this long after the boxes appear
-  const STEP_MS = 500;     // time between steps (even speed, no easing)
-  const STEPS = 10;        // steps from the start value to the final value
-
-  // The final numbers are the text in the HTML (shown as-is without JS or with reduced
+  // Edit the timing here. Boxes are numbered in HTML order:
+  //   0 = 4,820   1 = 3.6×   2 = 42%   3 = 26+
+  // The final values are the text in the HTML (shown as-is without JS or with reduced
   // motion; screen readers read the hidden copy next to each one, never the moving number).
-  // Each number starts STEPS steps below its final value and goes up one step at a time;
-  // its step is the largest of 0.1 / 1 / 10 / 100 ... (no finer than its decimals) that fits
-  // STEPS times below the final: 26+ from 16+ by 1, 3.6x from 2.6x by 0.1, 4,820 from 3,820
-  // by 100. All numbers step together and land on their finals on the last step. Once per load.
-  const canCount = !reduceMotion && !!window.requestAnimationFrame;
+  const WAIT_MS = 1000;                          // start values hold this long after the boxes appear
+  const START = ['4,731', '3.1×', '36%', '20+'];  // what each box shows first
+  // One update at a time: [box, new value, gap in ms before it]. Gaps run one after another
+  // after the wait: 1s + these gaps = about 15s in all. The last value of each box should be
+  // its final; whatever is left over is set to the final at the end anyway.
+  const UPDATES = [
+    [0, '4,750',  600],  // +19
+    [2, '38%',   1300],  // +2
+    [1, '3.3×',   900],  // +0.2
+    [3, '22+',   1450],  // +2
+    [0, '4,781',  750],  // +31
+    [2, '41%',   1150],  // +3
+    [3, '23+',   1000],  // +1
+    [1, '3.4×',  1400],  // +0.1
+    [0, '4,795',  800],  // +14
+    [3, '26+',   1250],  // +3
+    [2, '42%',    950],  // +1
+    [1, '3.6×',  1350],  // +0.2
+    [0, '4,820', 1100],  // +25
+  ];
+  const ROLL_MS = 300;        // changed digits roll up
+  const FLASH_MS = 600;       // the number goes from this colour back to its own
+  const FLASH = '#FF8C00';
+
+  const canCount = !reduceMotion && !!window.requestAnimationFrame && !!document.body.animate;
   const isPhone = () => window.matchMedia('(max-width: 768px)').matches;
-
-  // "12,456+" -> {prefix: '', value: 12456, decimals: 0, suffix: '+'}
-  function parseFinal(text) {
-    const m = text.trim().match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
-    if (!m) return null;
-    const digits = m[2].replace(/,/g, '');
-    const dot = digits.indexOf('.');
-    return { prefix: m[1], value: parseFloat(digits), decimals: dot < 0 ? 0 : digits.length - dot - 1,
-             commas: m[2].indexOf(',') >= 0, suffix: m[3] };
-  }
-
-  // Values are counted in whole "units" of the last decimal (3.6 -> 36 tenths), so
-  // the shown value is always exact (never 3.5999)
-  function stepPlan(value, decimals) {
-    const scale = Math.pow(10, decimals);
-    const finalUnits = Math.round(value * scale);
-    let stepUnits = 1;
-    while (stepUnits * 10 * STEPS < finalUnits) stepUnits *= 10;
-    return { scale, finalUnits, stepUnits };
-  }
+  const numberOf = text => parseFloat(text.replace(/[^\d.]/g, '')) || 0;
 
   const counters = (canCount ? Array.from(hero.querySelectorAll('.sr-stat-num')) : [])
-    .map(el => {
-      const parsed = parseFinal(el.textContent);
-      if (!parsed) return null;
+    .map((el, i) => {
       const card = el.closest('.sr-stat');
-      return Object.assign(parsed, stepPlan(parsed.value, parsed.decimals), { el, card, final: el.textContent,
+      const final = el.textContent;
+      const start = START[i] && numberOf(START[i]) <= numberOf(final) ? START[i] : final;
+      return { el, card, final, shown: start,
         // width with the final number: phone boxes keep it the whole time, so nothing moves
-        width: card ? card.getBoundingClientRect().width : 0 });
-    })
-    .filter(Boolean);
-
-  // The value after `step` steps (0 = start value, STEPS = final value)
-  const valueAt = (c, step) => Math.max(c.finalUnits - (STEPS - step) * c.stepUnits, 0) / c.scale;
-
-  const format = (c, value) => c.prefix + value.toLocaleString('en-US', {
-    minimumFractionDigits: c.decimals, maximumFractionDigits: c.decimals, useGrouping: c.commas }) + c.suffix;
+        width: card ? card.getBoundingClientRect().width : 0 };
+    });
 
   const lockWidths = canCount && isPhone();
   counters.forEach(c => {
     if (lockWidths && c.card && c.width) c.card.style.width = c.width + 'px';
     // start values go in while the boxes are still hidden, so the finals never flash first
-    c.el.textContent = format(c, valueAt(c, 0));
+    c.el.textContent = c.shown;
   });
 
-  // Each new value fades from half to full opacity: no movement or size change
-  const fadeIn = el => {
-    if (el.animate) el.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 150, easing: 'ease-out' });
-  };
+  // Shows `text` in box c: only the characters that differ roll up (the old one rises and
+  // fades out, the new one comes up from below), and the number flashes orange.
+  function show(c, text) {
+    const old = c.shown;
+    c.shown = text;
+    c.el.textContent = '';
+    const rolls = [];
+    for (let i = 0; i < text.length; i++) {
+      const was = old.length === text.length ? old[i] : '';
+      if (was === text[i]) { c.el.append(text[i]); continue; }
+      const slot = document.createElement('span');
+      slot.className = 'sr-ch';
+      const inEl = document.createElement('span');
+      inEl.className = 'sr-ch-in';
+      inEl.textContent = text[i];
+      slot.append(inEl);
+      if (was) {
+        const outEl = document.createElement('span');
+        outEl.className = 'sr-ch-out';
+        outEl.textContent = was;
+        slot.append(outEl);
+        rolls.push([outEl, [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-0.5em)', opacity: 0 }]]);
+      }
+      rolls.push([inEl, [{ transform: 'translateY(0.5em)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }]]);
+      c.el.append(slot);
+    }
+    rolls.forEach(([el, frames]) => el.animate(frames, { duration: ROLL_MS, easing: 'ease-out', fill: 'both' }));
+    c.el.getAnimations().forEach(a => a.cancel());
+    c.el.animate([{ color: FLASH }, { color: c.color }], { duration: FLASH_MS, easing: 'ease-out' });
+  }
 
   let finished = false;
-  let frame = 0;
-  let safety = 0;
+  let next = 0;         // index in UPDATES of the next update
+  let timer = 0;
+  let dueAt = 0;        // when the pending update is due (performance.now time)
+  let remaining = 0;    // its time left while the tab is hidden
+  let seen = null;
 
   function finish() {
     if (finished) return;
     finished = true;
-    cancelAnimationFrame(frame);
-    clearTimeout(safety);
+    clearTimeout(timer);
     document.removeEventListener('visibilitychange', onVisibility);
+    if (seen) seen.disconnect();
     counters.forEach(c => {
+      c.shown = c.final;
       c.el.textContent = c.final;
       if (lockWidths && c.card) c.card.style.width = '';
     });
   }
 
-  // A hidden tab pauses frames: jump straight to the finals, so they are there on return
+  // The one timer: waits `ms`, shows the next update, then waits for the one after it
+  function schedule(ms) {
+    dueAt = performance.now() + ms;
+    timer = setTimeout(runNext, ms);
+  }
+
+  function runNext() {
+    if (finished) return;
+    const [box, text] = UPDATES[next++];
+    const c = counters[box];
+    // never down, never past the final
+    if (c && numberOf(text) >= numberOf(c.shown) && numberOf(text) <= numberOf(c.final) && text !== c.shown) {
+      show(c, text);
+    }
+    if (next < UPDATES.length) schedule(UPDATES[next][2]);
+    else setTimeout(finish, FLASH_MS);   // everything lands on its final, then stays still
+  }
+
+  // Hidden tab: pause the pending update and keep its time left; resume on return
   function onVisibility() {
-    if (document.hidden) finish();
+    if (finished) return;
+    if (document.hidden) {
+      clearTimeout(timer);
+      remaining = Math.max(dueAt - performance.now(), 0);
+    } else {
+      schedule(remaining);
+    }
   }
 
   // Phones: the photo fades in (0.7s), then the boxes appear 0.1s apart
@@ -105,8 +152,7 @@
 
   function startCount() {
     if (!counters.length) return;
-    document.addEventListener('visibilitychange', onVisibility);
-    if (document.hidden) { finish(); return; }
+    counters.forEach(c => { c.color = getComputedStyle(c.el).color; });
 
     // when the boxes appear (the last one on phones), measured from now
     let shownAt = 0;
@@ -119,22 +165,18 @@
       counters.forEach(c => { if (c.card) c.card.classList.add('sr-stat-in'); });
     }
 
-    // Runs on the clock, whether or not the hero is on screen; the timer is a backstop.
-    // Step n (1 to STEPS) is shown STEP_MS x n after the wait ends.
-    const begin = performance.now() + shownAt + WAIT_MS;
-    safety = setTimeout(finish, shownAt + WAIT_MS + STEPS * STEP_MS + 250);
-    let shownStep = 0;
-    const tick = now => {
-      if (finished) return;
-      const step = Math.min(Math.floor((now - begin) / STEP_MS), STEPS);
-      if (step > shownStep) {
-        shownStep = step;
-        counters.forEach(c => { c.el.textContent = format(c, valueAt(c, step)); fadeIn(c.el); });
-        if (step === STEPS) { finish(); return; }
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
+    if (!UPDATES.length) { finish(); return; }
+    document.addEventListener('visibilitychange', onVisibility);
+    schedule(shownAt + WAIT_MS + UPDATES[0][2]);
+    if (document.hidden) onVisibility();
+
+    // Hero scrolled off screen: jump to the finals
+    if ('IntersectionObserver' in window) {
+      seen = new IntersectionObserver(entries => {
+        if (!entries[entries.length - 1].isIntersecting) finish();
+      });
+      seen.observe(hero);
+    }
   }
 
   // ----- 1. Type, then reveal -----

@@ -140,12 +140,26 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
       <span class="sr-search-text">who can get me more clients?</span><span class="sr-caret"></span>
     </div>
 
-    <!-- Photo in front of the circle -->
+    <!-- Photo in front of the circle.
+         sizes repeats the .sr-photo widths in css/hero.css; change both together.
+         Phones: min(69vw, 300px, (100svh - 420px) / 1.29).
+         Desktop: photo column / 1.32, capped by the screen height and 530px. The photo column is the
+         inner width (100vw - 8vw padding; - 96px from 1200px; at most 1250px) minus the text column
+         (46vw; 482px from 1048px) minus the gap (5vw, at most 72px).
+         The last two entries are for browsers that can't read min() in sizes: they only pick bigger files. -->
     <div class="sr-photo">
-      <picture>
-        <source srcset="images/arpit-cutout.webp" type="image/webp">
-        <img src="images/arpit-cutout.png" width="438" height="640" alt="Arpit Garg, growth consultant" class="sr-photo-img" fetchpriority="high">
-      </picture>
+      <img src="images/arpit-hero-800.webp"
+           srcset="images/arpit-hero-480.webp 480w,
+                   images/arpit-hero-800.webp 800w,
+                   images/arpit-hero-1314.webp 1314w"
+           sizes="(max-width: 768px) min(69vw, 300px, (100svh - 420px) / 1.29),
+                  (max-width: 1047px) min(41vw / 1.32, (100svh - 109px) * 0.684 * 0.95),
+                  (max-width: 1199px) min((87vw - 482px) / 1.32, (100svh - 109px) * 0.684 * 0.95),
+                  (max-width: 1345px) min((95vw - 578px) / 1.32, (100svh - 109px) * 0.684 * 0.95),
+                  (min-width: 769px) min((768px - min(5vw, 72px)) / 1.32, 530px, (100svh - 109px) * 0.684 * 0.95),
+                  (max-width: 768px) 69vw,
+                  530px"
+           width="1314" height="1920" alt="Arpit Garg, growth consultant" class="sr-photo-img" fetchpriority="high">
     </div>
 
     <!-- Result card -->

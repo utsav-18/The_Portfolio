@@ -14,7 +14,8 @@
     margin-top: 120px;
 }
 
-/* Animated glow line */
+/* Glow line. Its old background-position animation had no visible effect
+   (the gradient fills the whole line) but repainted it every frame, so it is static now. */
 .footer-glow-line {
     height: 3px;
     width: 100%;
@@ -25,12 +26,6 @@
         var(--secondary-orange),
         transparent
     );
-    animation: glowSlide 6s linear infinite;
-}
-
-@keyframes glowSlide {
-    0% { background-position: 0% }
-    100% { background-position: 200% }
 }
 
 /* Layout */
@@ -96,7 +91,7 @@
     inset: -40%;
     background: radial-gradient(circle, rgba(255,255,255,0.6), transparent 60%);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity var(--hover-duration) ease;
 }
 
 .footer-cta-btn:hover .cta-glow {
@@ -143,14 +138,6 @@
     font-size: 0.9rem;
 }
 
-/* Footer particles canvas */
-#footerParticles {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-}
-
 /* Mobile */
 @media (max-width: 768px) {
     .neo-footer-inner {
@@ -164,6 +151,7 @@
 }
 
 .footer-social a {
+  position: relative;
   width: 42px;
   height: 42px;
   display: flex;
@@ -173,24 +161,41 @@
   background: rgba(255, 140, 0, 0.12);
   color: #ff8c00;
   font-size: 1.1rem;
-  transition: all 0.35s ease;
+  transition:
+    background-color var(--hover-duration) ease,
+    color var(--hover-duration) ease,
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
+}
+
+/* Stronger glow on its own layer; only its opacity pulses */
+.footer-social a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 22px rgba(255, 69, 0, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--hover-duration) ease;
 }
 
 .footer-social a:hover {
   background: linear-gradient(135deg, #ff8c00, #ff4500);
   color: #000;
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 10px 28px rgba(255, 140, 0, 0.45);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.4);
 }
-.footer-social a:hover {
-  animation: pulseGlow 1.2s infinite alternate;
+
+.footer-social a:hover::after {
+  animation: pulseGlow 1.2s ease-in-out infinite alternate;
 }
 
 @keyframes pulseGlow {
   from {
-    box-shadow: 0 0 12px rgba(255, 140, 0, 0.4);
+    opacity: 0;
   }
   to {
-    box-shadow: 0 0 22px rgba(255, 69, 0, 0.7);
+    opacity: 1;
   }
 }

@@ -52,12 +52,22 @@
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 140, 0, 0.2);
 
-  transition: all 0.4s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 
   padding: 6px;
   width: 100%;
   overflow: hidden;
+  opacity: 0;
+}
+
+/* Fades in once; see @keyframes revealUp in homePage.css */
+.network-pro-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: revealUp var(--reveal-duration) var(--ease-out-soft) backwards;
 }
 
 /* ===== IMAGE CONTAINER ===== */
@@ -76,7 +86,6 @@
   object-fit: contain;      /* THIS FIXES CROPPING */
   object-position: center;
   background: rgba(0,0,0,0.6);
-  transition: 0.5s ease;
 }
 
 /* YEAR BADGE */
@@ -101,11 +110,17 @@
 }
 
 /* ===== SHINY BORDER EFFECT ===== */
+/* The layer is three tiles wide and slides with transform (the old version
+   animated background-position, which repaints every frame). Same gradient,
+   tile size and speed (one tile every 0.9s). */
 
 .network-pro-card::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  top: -2px;
+  bottom: -2px;
+  left: -2px;
+  width: calc((100% + 4px) * 3);
   border-radius: 26px;
 
   background: linear-gradient(
@@ -115,20 +130,21 @@
     transparent
   );
 
-  background-size: 200% 200%;
+  background-size: calc(100% / 1.5) 200%;
+  background-position: 0 50%;
   opacity: 0;
   z-index: -1;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hover-duration) ease;
 }
 
 .network-pro-card:hover::before {
   opacity: 1;
-  animation: shine-border 1.8s linear infinite;
+  animation: shine-border 0.9s linear infinite;
 }
 
 @keyframes shine-border {
-  0% { background-position: -200%; }
-  100% { background-position: 200%; }
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% / 1.5)); }
 }
 
 /* ===== RESPONSIVE DESIGN (CLEAN & WORKING) ===== */
@@ -216,6 +232,12 @@
   .network-pro-section {
     padding-top: 0px !important;
     padding-bottom: 40px !important;   /* keep bottom spacing normal */
+  }
+
+  /* The blur sat over a plain dark background (no visible effect) but was
+     recomputed on every frame while the row scrolls. */
+  .network-pro-card {
+    backdrop-filter: none;
   }
 
   .network-pro-header {

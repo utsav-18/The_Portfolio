@@ -75,17 +75,10 @@
     border: 1px solid rgba(255, 166, 0, 0.584);
     box-shadow: 0 20px 60px rgba(0,0,0,0.6);
     opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.7s ease;
-}
-
-.step-card.visible {
-    opacity: 2;
-    transform: translateY(0);
 }
 
 .step-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-6px);
     box-shadow:
         0 0 0 1px rgba(255,140,0,0.6),
         0 30px 90px rgba(255,140,0,0.35);
@@ -98,13 +91,8 @@
     position: absolute;
     left: 50%;
     top: 0;
-    transform: translateX(-50%) scale(0);
-    transition: transform 0.6s ease;
-    z-index: 5;
-}
-
-.step-number-badge.visible {
     transform: translateX(-50%) scale(1);
+    z-index: 5;
 }
 
 /* Pin body */
@@ -159,17 +147,13 @@
     fill: none;
     stroke-dasharray: 6 10;
     stroke-linecap: round;
-    stroke-dashoffset: 300;
+    stroke-dashoffset: 0;
     opacity: 0;
-    transition:
-        stroke-dashoffset 0.9s ease,
-        opacity 0.4s ease;
+    filter: drop-shadow(0 0 6px rgba(255,140,0,0.45));
 }
 
 .connector-path.animate {
-    stroke-dashoffset: 0;
     opacity: 1;
-    filter: drop-shadow(0 0 6px rgba(255,140,0,0.45));
 }
 
 /* ================= CONTENT ================= */
@@ -222,59 +206,80 @@
     }
 }
 /* ================= ENTRY ANIMATIONS ================= */
+/* js/reveal.js adds .visible / .animate once, when the step scrolls into view.
+   Pin first, then card, then connector (same order as before). */
 
-/* Card entry */
+/* Card entry (hover lift stays quick) */
 .step-card {
     transition:
-        opacity 0.9s ease,
-        transform 0.9s ease,
-        box-shadow 0.4s ease,
-        border 0.4s ease;
+        transform var(--hover-duration) var(--ease-out-soft),
+        box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
 /* Visible card */
 .step-card.visible {
     opacity: 1;
     transform: translateY(0);
+    animation: revealUp var(--reveal-duration) var(--ease-out-soft) 0.2s backwards;
 }
 
 /* Pin entry */
 .step-number-badge {
     opacity: 0;
-    transform: translateX(-50%) scale(0.6);
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .step-number-badge.visible {
     opacity: 1;
-    transform: translateX(-50%) scale(1);
+    animation: revealPin var(--reveal-duration) var(--ease-out-soft) backwards;
 }
 
-/* Connector draw timing (slower + elegant) */
+@keyframes revealPin {
+    from {
+        opacity: 0;
+        transform: translate(-50%, var(--reveal-distance)) scale(1);
+    }
+}
+
+/* Connector fade (opacity only) */
 .connector-path {
-    transition:
-        stroke-dashoffset 1.4s ease,
-        opacity 0.5s ease;
+    transition: opacity var(--reveal-duration) var(--ease-out-soft) 0.45s;
 }
 
 /* ================= PREMIUM HOVER GLOW ================= */
 
 /* ================= PIN GLOW ================= */
 
+/* Pulse: the brighter glow lives on its own layer and only its opacity
+   animates (the old version animated box-shadow, repainting every frame). */
 .location-pin {
     animation: none;
 }
 
+.location-pin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+        0 0 0 6px rgba(255,140,0,0.25),
+        0 16px 45px rgba(255,140,0,0.7);
+    opacity: 0;
+    pointer-events: none;
+}
+
 .step-number-badge.visible .location-pin {
+    box-shadow:
+        0 0 0 4px rgba(255,140,0,0.15),
+        0 12px 35px rgba(255,140,0,0.5);
+}
+
+.step-number-badge.visible .location-pin::before {
     animation: pinPulse 2.5s ease-in-out infinite;
 }
 
 @keyframes pinPulse {
-    0%   { box-shadow: 0 0 0 4px rgba(255,140,0,0.15), 0 12px 35px rgba(255,140,0,0.5); }
-    50%  { box-shadow: 0 0 0 6px rgba(255,140,0,0.25), 0 16px 45px rgba(255,140,0,0.7); }
-    100% { box-shadow: 0 0 0 4px rgba(255,140,0,0.15), 0 12px 35px rgba(255,140,0,0.5); }
+    0%, 100% { opacity: 0; }
+    50%      { opacity: 1; }
 }
 
 

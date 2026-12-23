@@ -50,13 +50,15 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.1);
-  transition: all 0.4s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
   cursor: pointer;
   position: relative;
 }
 
 .gad-card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-6px) scale(1.02);
   box-shadow: 0 0 40px rgba(66,133,244,0.3),
               0 0 40px rgba(52,168,83,0.2),
               0 0 40px rgba(251,188,5,0.2);
@@ -70,12 +72,13 @@
 
 .gad-image-wrap img {
   width: 100%;
+  height: auto;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 .gad-card:hover img {
-  transform: scale(1.08);
+  transform: scale(1.05);
 }
 
 /* HOVER TEXT */
@@ -89,7 +92,7 @@
   font-size: 18px;
   letter-spacing: 1px;
   opacity: 0;
-  transition: 0.4s;
+  transition: opacity var(--hover-duration) ease;
 }
 
 .gad-card:hover .gad-hover {
@@ -209,7 +212,9 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,0.1);
-  transition: 0.4s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
   position: relative;
 }
 
@@ -348,7 +353,9 @@
   border-radius: 20px;
   padding: 24px;
   border: 1px solid rgba(255,255,255,0.08);
-  transition: all 0.4s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
   position: relative;
   overflow: hidden;
 }

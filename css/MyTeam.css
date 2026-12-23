@@ -76,7 +76,11 @@
     border: 1px solid rgba(255, 140, 0, 0.2);
     border-radius: 20px;
     overflow: hidden;
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        transform 0.6s var(--ease-out-soft),
+        opacity 0.6s var(--ease-out-soft),
+        box-shadow 0.6s var(--ease-out-soft),
+        border-color 0.6s ease;
     cursor: pointer;
     opacity: 0;
     transform: translateX(100%) scale(0.8) rotateY(-15deg);
@@ -108,9 +112,11 @@
     border-color: var(--primary-orange);
 }
 
+/* Hover on the front card responds quickly; slide changes keep 0.6s */
 .team-card.active:hover {
     box-shadow: 0 35px 90px rgba(255, 140, 0, 0.5);
     transform: translateX(0) scale(1.02) rotateY(0deg);
+    transition-duration: var(--hover-duration);
 }
 
 /* Card Image */
@@ -125,11 +131,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 .team-card:hover .card-image img {
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
 .image-overlay {
@@ -179,7 +185,11 @@
     align-items: center;
     justify-content: center;
     color: var(--primary-orange);
-    transition: all 0.3s ease;
+    transition:
+        background-color var(--hover-duration) ease,
+        border-color var(--hover-duration) ease,
+        transform var(--hover-duration) var(--ease-out-soft),
+        box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
 .social-link:hover {
@@ -207,7 +217,10 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition:
+        background-color var(--hover-duration) ease,
+        border-color var(--hover-duration) ease,
+        box-shadow var(--hover-duration) var(--ease-out-soft);
     z-index: 20;
     backdrop-filter: blur(10px);
 }
@@ -220,7 +233,7 @@
 
 .carousel-nav svg {
     stroke: var(--primary-orange);
-    transition: stroke 0.3s ease;
+    transition: stroke var(--hover-duration) ease;
 }
 
 .carousel-nav:hover svg {
@@ -250,7 +263,11 @@
     border: 2px solid rgba(255, 140, 0, 0.4);
     border-radius: 50%;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition:
+        background-color var(--hover-duration) ease,
+        border-color var(--hover-duration) ease,
+        box-shadow var(--hover-duration) var(--ease-out-soft),
+        transform var(--hover-duration) var(--ease-out-soft);
 }
 
 .dot.active {

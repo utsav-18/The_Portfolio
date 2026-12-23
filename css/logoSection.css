@@ -91,7 +91,9 @@
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(6px);
 
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition:
+        transform var(--hover-duration) var(--ease-out-soft),
+        box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
 /* always-on glow */
@@ -123,12 +125,12 @@
     filter: none;
     opacity: 1;
     border-radius: 80%;
-    transition: transform 0.35s ease;
+    transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 /* hover enhancement */
 .logo-train-cell:hover {
-    transform: translateY(-6px) scale(1.06);
+    transform: translateY(-4px) scale(1.04);
     box-shadow: 0 0 65px rgba(255, 140, 0, 0.6);
 }
 
@@ -137,7 +139,7 @@
 }
 
 .logo-train-cell:hover img {
-    transform: scale(1.12);
+    transform: scale(1.06);
 }
 /* logo inner box – forces equal visual size */
 .logo-inner {
@@ -174,6 +176,9 @@
     .logo-train-cell {
         min-width: 150px;
         height: 100px;
+        /* The blur sat over a plain dark background (no visible effect) but had
+           to be recomputed for 24 moving cells on every frame. */
+        backdrop-filter: none;
     }
 
     .logo-train-cell img {

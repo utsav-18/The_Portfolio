@@ -79,41 +79,9 @@ roadmapSteps.forEach((step, i) => {
   roadmap.appendChild(stepEl);
 });
 
-/* ================= INTERSECTION OBSERVER ================= */
-
-const roadmapObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-
-      const card = entry.target.querySelector(".step-card");
-      const pin = entry.target.querySelector(".step-number-badge");
-      const connector = entry.target.querySelector(".connector-path");
-
-      // Staggered reveal
-      pin?.classList.add("visible");
-
-      setTimeout(() => {
-        card?.classList.add("visible");
-      }, 200);
-
-      setTimeout(() => {
-        connector?.classList.add("animate");
-      }, 450);
-
-      roadmapObserver.unobserve(entry.target);
-    });
-  },
-  {
-    threshold: 0.35
-  }
-);
-
-/* ================= START OBSERVING ================= */
-
-document.querySelectorAll(".step-container").forEach(step => {
-  roadmapObserver.observe(step);
-});
+/* ================= SCROLL REVEAL ================= */
+/* Handled by js/reveal.js (one shared observer): it adds .visible to the
+   pin and card and .animate to the connector; CSS staggers them. */
 
 /* ================= OPTIONAL: CONNECTOR REDRAW ================= */
 /* (only needed if you use dynamic SVG connectors elsewhere) */

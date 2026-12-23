@@ -84,14 +84,15 @@ const teamCarousel = {
 
         const carouselWrapper = document.querySelector('.carousel-wrapper');
         
+        // Passive: these never block the page from scrolling
         carouselWrapper.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
-        });
+        }, { passive: true });
 
         carouselWrapper.addEventListener('touchend', (e) => {
             touchEndX = e.changedTouches[0].screenX;
             this.handleSwipe();
-        });
+        }, { passive: true });
 
         const handleSwipe = () => {
             if (touchEndX < touchStartX - 50) this.next();

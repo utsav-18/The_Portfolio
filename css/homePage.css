@@ -8,6 +8,13 @@
             --text-dim: #cbd5e1;
             --accent-gradient: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
             --glow-shadow: 0 0 20px rgba(255, 140, 0, 0.3);
+
+            /* Motion */
+            --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+            --reveal-duration: 0.7s;
+            --reveal-distance: 24px;
+            --hover-duration: 0.25s;
+            --header-offset: 69px;
         }
 
         * {
@@ -19,7 +26,7 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
             background: var(--bg-dark);
             color: var(--text-main);
         }
@@ -29,8 +36,22 @@
         html,
         /* global for wastapp intergation */
         body {
-        overflow-x: hidden;
-        overflow-y: auto;
+        overflow-x: clip;
+        }
+
+        /* Anchor targets stop just below the fixed header */
+        [id] {
+            scroll-margin-top: var(--header-offset);
+        }
+
+        /* Fixed page background: the same static gradient the old particle canvas showed */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0a0a0f 100%);
+            pointer-events: none;
         }
 
         /* Navigation Bar */
@@ -82,7 +103,7 @@
             text-decoration: none;
             font-size: 0.95rem;
             font-weight: 500;
-            transition: all 0.3s ease;
+            transition: color 0.3s ease;
             position: relative;
         }
 
@@ -91,10 +112,12 @@
             position: absolute;
             bottom: -5px;
             left: 0;
-            width: 0;
+            width: 100%;
             height: 2px;
             background: var(--accent-gradient);
-            transition: width 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.3s var(--ease-out-soft);
         }
 
         .nav-links a:hover {
@@ -102,7 +125,7 @@
         }
 
         .nav-links a:hover::after {
-            width: 100%;
+            transform: scaleX(1);
         }
 
         .nav-cta {
@@ -111,7 +134,9 @@
             color: white !important;
             border-radius: 8px;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition:
+                transform var(--hover-duration) var(--ease-out-soft),
+                box-shadow var(--hover-duration) var(--ease-out-soft);
             box-shadow: var(--glow-shadow);
         }
 
@@ -136,7 +161,7 @@
             width: 25px;
             height: 2px;
             background: var(--text-main);
-            transition: all 0.3s ease;
+            transition: transform 0.3s var(--ease-out-soft), opacity 0.3s var(--ease-out-soft);
         }
 
         .menu-toggle.active span:nth-child(1) {
@@ -149,17 +174,6 @@
 
         .menu-toggle.active span:nth-child(3) {
             transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        /* Particle Canvas - Fixed Background */
-        #particleCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--bg-dark) 0%, #0a0a0f 100%);
-            z-index: 0;
         }
 
         .hero-container {
@@ -280,7 +294,11 @@
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition:
+                transform var(--hover-duration) var(--ease-out-soft),
+                box-shadow var(--hover-duration) var(--ease-out-soft),
+                background-color var(--hover-duration) ease,
+                border-color var(--hover-duration) ease;
             font-family: 'Inter', sans-serif;
             text-decoration: none;
             display: inline-flex;
@@ -300,15 +318,16 @@
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
+            left: 0;
             width: 100%;
             height: 100%;
             background: linear-gradient(135deg, var(--secondary-orange) 0%, var(--primary-orange) 100%);
-            transition: left 0.4s ease;
+            transform: translateX(-100%);
+            transition: transform 0.4s var(--ease-out-soft);
         }
 
         .btn-primary:hover::before {
-            left: 0;
+            transform: translateX(0);
         }
 
         .btn-primary span {
@@ -372,7 +391,9 @@
            box-shadow:
                 0 40px 80px rgba(255,165,0,0.25),
                 0 10px 30px rgba(0,0,0,0.6);
-            transition: all 0.4s ease;
+            transition:
+                transform var(--hover-duration) var(--ease-out-soft),
+                box-shadow var(--hover-duration) var(--ease-out-soft);
             max-height: calc(100vh - 280px);
 
             max-width: 540px;   /* NEW */
@@ -396,29 +417,16 @@
             );
             border-radius: 10px;
             z-index: -1;
-            animation: rotateGlow 4s linear infinite;
+            /* Static glow layer. It sits fully behind the photo and is clipped by
+               .image-wrapper, so the old infinite blur animation (rotateGlow) was
+               never visible but repainted every frame. */
+            filter: blur(20px);
             background-size: 300% 300%;
-            transition: all 0.4s ease;
         }
 
         .image-wrapper:hover::before {
             inset: -6px;
             filter: blur(30px);
-        }
-
-        @keyframes rotateGlow {
-            0% {
-                background-position: 0% 50%;
-                filter: blur(20px);
-            }
-            50% {
-                background-position: 100% 50%;
-                filter: blur(25px);
-            }
-            100% {
-                background-position: 0% 50%;
-                filter: blur(20px);
-            }
         }
 
         /* ↓ border-radius fixed */
@@ -431,7 +439,7 @@
             position: relative;
             z-index: 1;
             object-fit: cover;
-            transition: all 0.4s ease;
+            transition: transform var(--hover-duration) var(--ease-out-soft);
         }
 
         .image-wrapper:hover .profile-image {
@@ -455,7 +463,7 @@
             gap: 20px;
             position: relative;
             z-index: 1;
-            transition: all 0.4s ease;
+            transition: transform var(--hover-duration) var(--ease-out-soft);
         }
 
         .image-wrapper:hover .image-placeholder {
@@ -536,21 +544,23 @@
             .nav-links {
                 position: fixed;
                 top: 0;
-                right: -100%;
+                right: 0;
                 width: 70%;
                 height: 100vh;
                 background: rgba(5, 5, 5, 0.98);
-                backdrop-filter: blur(20px);
+                /* No backdrop blur on phones: the panel is 98% opaque, so the blur
+                   was invisible but had to be redrawn on every frame of the slide. */
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
                 gap: 30px;
-                transition: right 0.4s ease;
+                transform: translateX(100%);
+                transition: transform 0.4s var(--ease-out-soft);
                 border-left: 1px solid rgba(255, 140, 0, 0.2);
             }
 
             .nav-links.active {
-                right: 0;
+                transform: translateX(0);
             }
 
             .menu-toggle {
@@ -713,7 +723,9 @@ body.dark .cta-glow-btn {
   align-items: center;
   justify-content: center;
   box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
 .wa-fab img {
@@ -722,7 +734,7 @@ body.dark .cta-glow-btn {
 }
 
 .wa-fab:hover {
-  transform: scale(1.09);
+  transform: scale(1.05);
   box-shadow: 0 12px 52px rgba(0,0,0,0.35);
 }
 
@@ -739,7 +751,9 @@ body.dark .cta-glow-btn {
   opacity: 0;
   pointer-events: none;
   transform: translateY(16px) scale(0.96);
-  transition: all 0.3s ease;
+  transition:
+    opacity 0.3s var(--ease-out-soft),
+    transform 0.3s var(--ease-out-soft);
 }
 
 /* Active State */
@@ -802,7 +816,9 @@ body.dark .cta-glow-btn {
   font-weight: 600;
   border-radius: 8px;
   text-decoration: none;
-  transition: background 0.25s ease, transform 0.25s ease;
+  transition:
+    background-color var(--hover-duration) ease,
+    transform var(--hover-duration) var(--ease-out-soft);
 }
 
 .wa-cta:hover {
@@ -1119,7 +1135,9 @@ body.dark .cta-glow-btn {
     inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   overflow: hidden;
-  transition: all 0.35s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
 /* Text */
@@ -1133,7 +1151,7 @@ body.dark .cta-glow-btn {
   position: relative;
   z-index: 2;
   font-size: 1.15rem;
-  transition: transform 0.35s ease;
+  transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 /* Glow Overlay */
@@ -1149,7 +1167,7 @@ body.dark .cta-glow-btn {
   );
 
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity var(--hover-duration) ease;
 }
 
 /* Hover Effects */
@@ -1689,5 +1707,54 @@ body.dark .cta-glow-btn {
 
   .roadmap-section {
     padding-bottom: 40px !important;
+  }
+}
+
+/* =====================================================
+   MOTION SYSTEM
+   Shared by every scroll reveal (js/reveal.js adds .visible once).
+   Only opacity and transform are animated.
+   ===================================================== */
+
+/* No "to" frame: each element settles on its own resting transform. */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-offset: 59px;
+  }
+}
+
+/* Reduced motion: no animations, every section shown */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .vm-section .vm-grid {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-lp,
+  .vm-item,
+  .service-card,
+  .network-pro-card,
+  .step-card,
+  .step-number-badge,
+  .connector-path {
+    opacity: 1 !important;
   }
 }

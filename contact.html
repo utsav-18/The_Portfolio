@@ -34,7 +34,9 @@
                 0 25px 60px rgba(0,0,0,0.6),
                 0 0 0 1px rgba(255,255,255,0.06);
             position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition:
+                transform var(--hover-duration) var(--ease-out-soft),
+                box-shadow var(--hover-duration) var(--ease-out-soft);
         }
 
         .contact-box:hover {
@@ -158,9 +160,6 @@
 </head>
 
 <body>
-
-<!-- PARTICLE BACKGROUND -->
-<canvas id="particleCanvas"></canvas>
 
 <!-- NAVBAR -->
 <nav>

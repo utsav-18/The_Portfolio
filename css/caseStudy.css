@@ -70,6 +70,7 @@
 
 .case-media img {
   width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -178,16 +179,15 @@
   }
 }
 
-/* REVEAL */
+/* REVEAL (fades in once; see @keyframes revealUp in homePage.css) */
 .reveal {
   opacity: 0;
-  transform: translateY(50px);
-  transition: 1s var(--ease-smooth);
 }
 
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+  animation: revealUp var(--reveal-duration) var(--ease-out-soft) backwards;
 }
 /* ===============================
    SIMPLE IMAGE SCALE ON HOVER
@@ -198,7 +198,7 @@
 }
 
 .case-media img {
-  transition: transform 0.5s ease;
+  transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 @media (hover: hover) {
@@ -212,12 +212,14 @@
 
 .case-media {
   position: relative;
-  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
   z-index: 1;
 }
 
 .case-media img {
-  transition: transform 0.45s ease;
+  transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 /* Hover effect */
@@ -252,12 +254,14 @@
 
 .case-media {
   position: relative;
-  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
   z-index: 1;
 }
 
 .case-media img {
-  transition: transform 0.45s ease;
+  transition: transform var(--hover-duration) var(--ease-out-soft);
   will-change: transform;
 }
 

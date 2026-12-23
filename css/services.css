@@ -39,9 +39,10 @@
   border-radius: 18px;
   overflow: hidden;
   background: var(--bg-card);
-  transform: translateY(40px);
-  opacity: 1;
-  transition: transform 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
 /* IMAGE */
@@ -49,7 +50,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s ease;
+  transition: transform var(--hover-duration) var(--ease-out-soft);
 }
 
 /* OVERLAY */
@@ -75,7 +76,9 @@
   margin-bottom: 8px;
   transform: translateY(20px);
   opacity: 0;
-  transition: 0.5s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    opacity var(--hover-duration) ease;
 }
 
 .service-card p {
@@ -83,16 +86,18 @@
   color: var(--text-dim);
   transform: translateY(20px);
   opacity: 0;
-  transition: 0.6s ease;
+  transition:
+    transform var(--hover-duration) var(--ease-out-soft),
+    opacity var(--hover-duration) ease;
 }
 
 /* HOVER */
 .service-card:hover img {
-  transform: scale(1.08);
+  transform: scale(1.05);
 }
 
 .service-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   box-shadow: var(--glow-shadow);
 }
 
@@ -110,17 +115,18 @@
   border-radius: 18px;
   border: 1px solid rgba(255, 140, 0, 0.35);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--hover-duration) ease;
 }
 
 .service-card:hover::after {
   opacity: 1;
 }
 
-/* SCROLL ACTIVE */
+/* SCROLL ACTIVE (fades in once; see @keyframes revealUp in homePage.css) */
 .service-card.visible {
   transform: translateY(0);
   opacity: 1;
+  animation: revealUp var(--reveal-duration) var(--ease-out-soft) backwards;
 }
 
 /* MOBILE */
@@ -185,7 +191,10 @@
     visibility: hidden;
     transform: translateY(12px);
 
-    transition: all 0.3s ease;
+    transition:
+      opacity 0.3s var(--ease-out-soft),
+      transform 0.3s var(--ease-out-soft),
+      visibility 0.3s;
     z-index: 10000;
   }
 
@@ -197,7 +206,7 @@
     color: var(--text-dim);
     text-decoration: none;
     white-space: nowrap;
-    transition: all 0.25s ease;
+    transition: color 0.25s ease;
   }
 
   .dropdown-menu li a:hover {

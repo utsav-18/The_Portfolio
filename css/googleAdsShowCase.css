@@ -542,3 +542,21 @@
 .dp-cta-btn {
   margin-bottom: 10px !important;
 }
+
+/* Month label at the top of each dashboard card's text */
+.gad-month {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* Cards in a row are equal height but their images differ in shape (1600x766 vs 1600x887):
+   the text area fills the rest of the card and its text is centred, so no gap collects under it */
+.gad-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.gad-card-footer {
+  flex: 1 1 auto;
+}

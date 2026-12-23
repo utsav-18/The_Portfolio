@@ -326,29 +326,6 @@
 .cta-glow-btn:hover .cta-shine {
     transform: translateX(120%);
 }
-/* Alternate layout for even case studies (desktop only) */
-@media (min-width: 900px) {
-  .case:nth-child(even) {
-    grid-template-columns: 1fr 1.1fr;
-  }
-
-  .case:nth-child(even) .case-media {
-    order: 2; /* image on right */
-  }
-
-  .case:nth-child(even) .case-content {
-    order: 1; /* content on left */
-    padding-left: 0;
-    padding-right: 2.5rem;
-  }
-
-  /* Move accent line to the right for even cases */
-  .case:nth-child(even) .case-content::before {
-    left: auto;
-    right: 0;
-  }
-}
-
 /* Dark background contrast */
 body.dark .cta-glow-btn {
     box-shadow:

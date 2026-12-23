@@ -143,3 +143,10 @@
     padding: 80px 5%;
   }
 }
+
+/* Phones: smaller gap above the title (with 24px below the dashboards, 56px in all) */
+@media (max-width: 768px) {
+  .lp-showcase-section {
+    padding-top: 32px;
+  }
+}

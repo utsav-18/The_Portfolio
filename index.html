@@ -5,18 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arpit Garg | Performance Marketing and Lead Generation</title>
 
-    
-      <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  />
-  <link rel="icon" href="images/favicon.ico">
+    <!-- Hero photo first. imagesrcset and imagesizes are exact copies of the <img> in the hero,
+         so the browser picks the same file for both and downloads it once: change all three together. -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+          href="images/arpit-hero-640.webp"
+          imagesrcset="images/arpit-hero-480.webp 480w, images/arpit-hero-640.webp 640w, images/arpit-hero-900.webp 900w, images/arpit-hero-1314.webp 1314w"
+          imagesizes="(max-width: 768px) min(69vw, 300px, (100svh - 420px) / 1.29), (max-width: 1047px) min(41vw / 1.32, (100svh - 109px) * 0.684 * 0.95), (max-width: 1199px) min((87vw - 482px) / 1.32, (100svh - 109px) * 0.684 * 0.95), (max-width: 1345px) min((95vw - 578px) / 1.32, (100svh - 109px) * 0.684 * 0.95), (min-width: 769px) min((768px - min(5vw, 72px)) / 1.32, 530px, (100svh - 109px) * 0.684 * 0.95), (max-width: 768px) 69vw, 530px">
+    <link rel="icon" href="images/favicon.ico">
 
-
-    <!-- Manrope: case study section only (css/caseStudy.css) -->
+    <!-- Icons (Font Awesome) and Manrope (case study section only, css/caseStudy.css) come from
+         other servers. They load without holding up the first paint: media="print" makes the
+         browser fetch them at low priority without waiting, and onload switches them on.
+         The only icon on the first screen is the WhatsApp icon in its fixed-size hero button,
+         so nothing moves when they arrive. Without JavaScript, the <noscript> copies load them. -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+    </noscript>
     <link rel="stylesheet" href="css/caseStudy.css">
     <link rel="stylesheet" href="css/lpShowcase.css">
     <link rel="stylesheet" href="css/googleAdsShowCase.css">
@@ -31,6 +42,7 @@
     <link rel="stylesheet" href="css/networking.css">
     <link rel="stylesheet" href="css/hero.css">
     <script>document.documentElement.classList.add('sr-js');</script>
+    <script src="js/hero.js" defer></script>
 
     <!-- Meta Pixel Code -->
 <script>
@@ -152,18 +164,11 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
          (46vw; 482px from 1048px) minus the gap (5vw, at most 72px).
          The last two entries are for browsers that can't read min() in sizes: they only pick bigger files. -->
     <div class="sr-photo">
-      <img src="images/arpit-hero-800.webp"
-           srcset="images/arpit-hero-480.webp 480w,
-                   images/arpit-hero-800.webp 800w,
-                   images/arpit-hero-1314.webp 1314w"
-           sizes="(max-width: 768px) min(69vw, 300px, (100svh - 420px) / 1.29),
-                  (max-width: 1047px) min(41vw / 1.32, (100svh - 109px) * 0.684 * 0.95),
-                  (max-width: 1199px) min((87vw - 482px) / 1.32, (100svh - 109px) * 0.684 * 0.95),
-                  (max-width: 1345px) min((95vw - 578px) / 1.32, (100svh - 109px) * 0.684 * 0.95),
-                  (min-width: 769px) min((768px - min(5vw, 72px)) / 1.32, 530px, (100svh - 109px) * 0.684 * 0.95),
-                  (max-width: 768px) 69vw,
-                  530px"
-           width="1314" height="1920" alt="Arpit Garg, growth consultant" class="sr-photo-img" fetchpriority="high">
+      <img src="images/arpit-hero-640.webp"
+           srcset="images/arpit-hero-480.webp 480w, images/arpit-hero-640.webp 640w, images/arpit-hero-900.webp 900w, images/arpit-hero-1314.webp 1314w"
+           sizes="(max-width: 768px) min(69vw, 300px, (100svh - 420px) / 1.29), (max-width: 1047px) min(41vw / 1.32, (100svh - 109px) * 0.684 * 0.95), (max-width: 1199px) min((87vw - 482px) / 1.32, (100svh - 109px) * 0.684 * 0.95), (max-width: 1345px) min((95vw - 578px) / 1.32, (100svh - 109px) * 0.684 * 0.95), (min-width: 769px) min((768px - min(5vw, 72px)) / 1.32, 530px, (100svh - 109px) * 0.684 * 0.95), (max-width: 768px) 69vw, 530px"
+           width="1314" height="1920" alt="Arpit Garg, growth consultant" class="sr-photo-img"
+           loading="eager" fetchpriority="high" decoding="async">
     </div>
 
     <!-- Result card -->
@@ -786,74 +791,74 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
       <!-- FIRST SET -->
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/googleads.jpg" width="1000" height="1000" decoding="async" alt="Google">
+          <img src="images/googleads.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Google">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/meta_tags_image.jpg" width="1000" height="1000" decoding="async" alt="Meta">
+          <img src="images/meta_tags_image.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Meta">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/GoogleImg.jpg" width="900" height="900" decoding="async" alt="Google Ads">
+          <img src="images/GoogleImg.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Google Ads">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/utube_img.jpg" width="626" height="626" decoding="async" alt="YouTube">
+          <img src="images/utube_img.jpg" width="626" height="626" loading="lazy" decoding="async" alt="YouTube">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/facebook_img.jpg" width="500" height="500" decoding="async" alt="Facebook">
+          <img src="images/facebook_img.jpg" width="500" height="500" loading="lazy" decoding="async" alt="Facebook">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/linkedin_img.jpg" width="600" height="600" decoding="async" alt="LinkedIn">
+          <img src="images/linkedin_img.jpg" width="600" height="600" loading="lazy" decoding="async" alt="LinkedIn">
         </div>
       </div>
 
       <!-- SECOND SET (DUPLICATE – REQUIRED) -->
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/googleads.jpg" width="1000" height="1000" decoding="async" alt="">
+          <img src="images/googleads.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/meta_tags_image.jpg" width="1000" height="1000" decoding="async" alt="">
+          <img src="images/meta_tags_image.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/GoogleImg.jpg" width="900" height="900" decoding="async" alt="">
+          <img src="images/GoogleImg.jpg" width="900" height="900" loading="lazy" decoding="async" alt="">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/utube_img.jpg" width="626" height="626" decoding="async" alt="">
+          <img src="images/utube_img.jpg" width="626" height="626" loading="lazy" decoding="async" alt="">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/facebook_img.jpg" width="500" height="500" decoding="async" alt="">
+          <img src="images/facebook_img.jpg" width="500" height="500" loading="lazy" decoding="async" alt="">
         </div>
       </div>
 
       <div class="logo-train-cell">
         <div class="logo-inner">
-          <img src="images/linkedin_img.jpg" width="600" height="600" decoding="async" alt="">
+          <img src="images/linkedin_img.jpg" width="600" height="600" loading="lazy" decoding="async" alt="">
         </div>
       </div>
 
@@ -1111,7 +1116,7 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
                         <!-- Team Member 1 -->
                         <div class="team-card active">
                             <div class="card-image">
-                                <img src="images/Linkedin_expert new.jpeg" width="1173" height="1599" decoding="async" alt="Team Member 1">
+                                <img src="images/Linkedin_expert new.jpeg" width="1173" height="1599" loading="lazy" decoding="async" alt="Team Member 1">
                                 <div class="image-overlay"></div>
                             </div>
                             <div class="card-content">
@@ -1123,7 +1128,7 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
                          <!-- Team Member 3 -->
                         <div class="team-card">
                             <div class="card-image">
-                                <img src="images/Muskan-Microsoft-Image.jpg" width="732" height="1167" decoding="async" alt="Team Member 3">
+                                <img src="images/Muskan-Microsoft-Image.jpg" width="732" height="1167" loading="lazy" decoding="async" alt="Team Member 3">
                                 <div class="image-overlay"></div>
                             </div>
                             <div class="card-content">
@@ -1136,7 +1141,7 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
                            <!-- Team Member 4 -->
                         <div class="team-card">
                             <div class="card-image">
-                                <img src="images/AditiTeamMember.jpeg" width="900" height="935" decoding="async" alt="Team Member 2">
+                                <img src="images/AditiTeamMember.jpeg" width="900" height="935" loading="lazy" decoding="async" alt="Team Member 2">
                                 <div class="image-overlay"></div>
                             </div>
                             <div class="card-content">
@@ -1149,7 +1154,7 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
                         <!-- Team Member 2 -->
                         <div class="team-card">
                             <div class="card-image">
-                                <img src="images/Ads_expert.jpeg" width="2268" height="4032" decoding="async" alt="Team Member 2">
+                                <img src="images/Ads_expert.jpeg" width="2268" height="4032" loading="lazy" decoding="async" alt="Team Member 2">
                                 <div class="image-overlay"></div>
                             </div>
                             <div class="card-content">
@@ -1312,18 +1317,17 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
     <!-- END OF ADDITIONAL SECTIONS -->
     <!-- ============================================ -->
 
-    <script src="js/googleAdsShowCase.js"></script>
-    <script src="js/homePage.js"></script>
-    <script src="js/roadMap.js"></script>
-    <script src="js/logoSection.js"></script>
-    <script src="js/certificate_section.js"></script>
-    <script src="js/footer.js"></script>
-    <script src="js/Meeting.js"></script>
-    <script src="js/MyTeam.js"></script>
-    <script src="js/networking.js"></script>
-    <script src="js/reveal.js"></script>
-    <script src="js/hero.js"></script>
-    <script src="js/caseStudy.js"></script>
+    <script src="js/googleAdsShowCase.js" defer></script>
+    <script src="js/homePage.js" defer></script>
+    <script src="js/roadMap.js" defer></script>
+    <script src="js/logoSection.js" defer></script>
+    <script src="js/certificate_section.js" defer></script>
+    <script src="js/footer.js" defer></script>
+    <script src="js/Meeting.js" defer></script>
+    <script src="js/MyTeam.js" defer></script>
+    <script src="js/networking.js" defer></script>
+    <script src="js/reveal.js" defer></script>
+    <script src="js/caseStudy.js" defer></script>
 
 </body>
 </html>

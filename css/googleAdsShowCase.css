@@ -445,7 +445,7 @@
 
   /* Main Section Padding Fix */
   .gad-showcase-section {
-    padding: 60px 15px;
+    padding: 60px 15px 24px;   /* 24px below the last dashboard card */
     text-align: center;
   }
 

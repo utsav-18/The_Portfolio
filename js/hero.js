@@ -1,8 +1,9 @@
 /* ===============================
    HOME HERO
-   1. Types the search text in 1.2s, then fades in the photo and card (.sr-in).
-      Desktop: the results row appears with the card. Phones: after the photo, the four
-      number cards appear 0.1s apart. The numbers show lower values, wait 1s, then go up
+   1. The entrance itself is CSS only (css/hero.css, "Load animation"): photo at 0s,
+      headline and panel at 0.1s, number boxes at 0.3s, 0.06s apart. This script only
+      follows that clock: it types the search text from 0.2s (0.8s), and runs the count-up.
+      The numbers show lower values, wait 1s after the last box appears, then go up
       one box at a time, following the UPDATES list below (about 15s in all), and stop on
       their finals. Paused while the tab is hidden; jumps to the finals if the hero is
       scrolled off screen. Everything runs once per page load.
@@ -45,7 +46,18 @@
   const FLASH_MS = 600;       // the number goes from this colour back to its own
   const FLASH = '#FF8C00';
 
-  const canCount = !reduceMotion && !!window.requestAnimationFrame && !!document.body.animate;
+  // The entrance clock: 0 = when the photo's CSS animation started (the first paint of the hero)
+  const photo = hero.querySelector('.sr-photo-img');
+  const photoAnim = photo && photo.getAnimations ? photo.getAnimations().find(a => a.animationName === 'sr-photo-in') : null;
+  const t0 = photoAnim && photoAnim.startTime !== null ? photoAnim.startTime : performance.now();
+  const sinceT0 = () => performance.now() - t0;
+  const TYPE_AT = 200, TYPE_MS = 800;         // search text: starts at 0.2s, takes 0.8s
+  const BOXES_AT = 300, BOX_GAP = 60;         // number boxes: 0.3s, 0.06s apart (css/hero.css)
+
+  // If this script runs late (slow network) and the boxes are already showing their finals,
+  // there is no count-up: the numbers would have to go down first.
+  const canCount = !reduceMotion && !!window.requestAnimationFrame && !!document.body.animate &&
+    sinceT0() < BOXES_AT - 20;
   const isPhone = () => window.matchMedia('(max-width: 768px)').matches;
   const numberOf = text => parseFloat(text.replace(/[^\d.]/g, '')) || 0;
 
@@ -146,24 +158,12 @@
     }
   }
 
-  // Phones: the photo fades in (0.7s), then the boxes appear 0.1s apart
-  const PHOTO_MS = 700;
-  const CARD_GAP_MS = 100;
-
   function startCount() {
     if (!counters.length) return;
     counters.forEach(c => { c.color = getComputedStyle(c.el).color; });
 
-    // when the boxes appear (the last one on phones), measured from now
-    let shownAt = 0;
-    if (isPhone()) {
-      counters.forEach((c, i) => {
-        setTimeout(() => { if (c.card) c.card.classList.add('sr-stat-in'); }, PHOTO_MS + i * CARD_GAP_MS);
-      });
-      shownAt = PHOTO_MS + (counters.length - 1) * CARD_GAP_MS;
-    } else {
-      counters.forEach(c => { if (c.card) c.card.classList.add('sr-stat-in'); });
-    }
+    // when the last box appears (CSS), measured from now
+    const shownAt = Math.max(BOXES_AT + (counters.length - 1) * BOX_GAP - sinceT0(), 0);
 
     if (!UPDATES.length) { finish(); return; }
     document.addEventListener('visibilitychange', onVisibility);
@@ -179,33 +179,29 @@
     }
   }
 
-  // ----- 1. Type, then reveal -----
-  function reveal() {
-    hero.classList.add('sr-in');
-    startCount();
-  }
+  // ----- 1. Count-up, and typing at 0.2s -----
+  startCount();
 
   if (reduceMotion || !textEl || !window.requestAnimationFrame) {
-    reveal();
+    hero.classList.add('sr-in');
   } else {
     const fullText = textEl.textContent;
-    const TYPE_MS = 1200;
+    // late script: type whatever time is left, but never faster than 0.3s
+    const typeMs = Math.max(TYPE_MS - Math.max(sinceT0() - TYPE_AT, 0), 300);
     let start = null;
 
-    textEl.textContent = '';
-    hero.classList.add('sr-typing');
-
     const step = now => {
-      if (start === null) start = now;
-      const progress = Math.min((now - start) / TYPE_MS, 1);
-      textEl.textContent = fullText.slice(0, Math.round(progress * fullText.length));
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      } else {
-        reveal();
+      if (start === null) {
+        start = now;
+        textEl.textContent = '';
+        hero.classList.add('sr-typing');
       }
+      const progress = Math.min((now - start) / typeMs, 1);
+      textEl.textContent = fullText.slice(0, Math.round(progress * fullText.length));
+      if (progress < 1) requestAnimationFrame(step);
+      else hero.classList.add('sr-in');
     };
-    requestAnimationFrame(step);
+    setTimeout(() => requestAnimationFrame(step), Math.max(TYPE_AT - sinceT0(), 0));
   }
 
   // ----- 2. Floating WhatsApp button (hidden by CSS on phones until past the hero) -----

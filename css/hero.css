@@ -3,9 +3,12 @@
    Loaded last. All classes start with "sr-".
    The rules up to "Phones" are shared, with desktop settings in the
    769px+ block; phones (768px and down) get their own layout at the end.
-   Motion: js/hero.js types the search text (1.2s), then adds .sr-in,
-   which fades the photo (and on desktop the card) in, moving up 24px.
-   Without JS (no .sr-js on <html>) everything is simply shown.
+   Motion (CSS only, from the first paint; see "Load animation"):
+     0s    circle and search bar already shown; photo fades in from 0.4 and moves up 12px (0.4s)
+     0.1s  headline and the panel below fade in (0.4s)
+     0.2s  search text types (js/hero.js, 0.8s)
+     0.3s  number boxes appear, 0.06s apart
+   Only opacity and transform are animated.
    ===================================================== */
 
 .sr-hero {
@@ -253,51 +256,53 @@
   outline-offset: 3px;
 }
 
-/* ---------- Load animation (only when JS runs) ---------- */
+/* ---------- Load animation ----------
+   CSS only, so the photo never waits for JavaScript, the typing or fonts. Each animation starts
+   when the hero is first drawn; "both" keeps the start state during the delay and the end
+   state after. The circle (.sr-photo::before) is not animated: only the image inside moves.
+   The photo starts at 0.4, not 0, so it counts as painted (and as the LCP) right away. */
+@keyframes sr-photo-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes sr-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes sr-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.sr-photo-img {
+  animation: sr-photo-in 0.4s var(--sr-ease) both;
+}
+
+/* The search text waits for the typing (js/hero.js adds .sr-typing at 0.2s) */
 .sr-js .sr-hero:not(.sr-typing):not(.sr-in) .sr-search-text {
   opacity: 0;
-}
-
-.sr-js .sr-photo,
-.sr-js .sr-card {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-/* Ends on "none", not translateY(0), so nothing is left transformed on the photo */
-.sr-js .sr-hero.sr-in .sr-photo,
-.sr-js .sr-hero.sr-in .sr-card {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.7s var(--sr-ease),
-    transform 0.7s var(--sr-ease);
-}
-
-/* Safety net: if hero.js never runs, show everything after 4s */
-.sr-js .sr-search-text,
-.sr-js .sr-photo,
-.sr-js .sr-card {
-  animation: sr-show 0s linear 4s forwards;
+  animation: sr-show 0s linear 3s forwards;   /* safety net if the script never runs */
 }
 
 @keyframes sr-show {
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sr-js .sr-search-text,
-  .sr-js .sr-photo,
-  .sr-js .sr-card {
-    opacity: 1 !important;
-    transform: none !important;
+  .sr-hero *,
+  .sr-hero *::before,
+  .sr-hero *::after,
+  .sr-hero-inner::after {
+    animation: none !important;
   }
 
-  .sr-caret {
-    animation: none;
+  .sr-js .sr-hero .sr-search-text {
+    opacity: 1 !important;
   }
 }
 
@@ -410,6 +415,21 @@
       530px
     );
   }
+}
+
+@media (min-width: 769px) {
+  .sr-card {
+    animation: sr-fade-in 0.4s var(--sr-ease) 0.1s both;
+  }
+
+  .sr-stat {
+    animation: sr-rise-in 0.4s var(--sr-ease) both;
+  }
+
+  .sr-stat:nth-child(1) { animation-delay: 0.3s; }
+  .sr-stat:nth-child(2) { animation-delay: 0.36s; }
+  .sr-stat:nth-child(3) { animation-delay: 0.42s; }
+  .sr-stat:nth-child(4) { animation-delay: 0.48s; }
 }
 
 /* Narrow tablets: the card is too narrow for both buttons on one line,
@@ -630,20 +650,25 @@
     line-height: 1;
   }
 
-  /* ---------- Cards appear one by one after the photo (js/hero.js adds .sr-stat-in) ---------- */
-  .sr-js .sr-stat {
-    opacity: 0;
-    transform: translateY(12px);
-    animation: sr-show 0s linear 4.5s forwards;   /* safety net if the script never runs */
+  /* ---------- Entrance on phones ----------
+     .sr-card is display: contents here, so its pieces fade in one by one instead:
+     headline and panel at 0.1s, number cards at 0.3s + 0.06s each */
+  .sr-hero .sr-title,
+  .sr-hero-inner::after,
+  .sr-card-site,
+  .sr-text-m,
+  .sr-actions {
+    animation: sr-fade-in 0.4s var(--sr-ease) 0.1s both;
   }
 
-  .sr-js .sr-stat.sr-stat-in {
-    opacity: 1;
-    transform: translateY(0);
-    transition:
-      opacity 0.5s var(--sr-ease),
-      transform 0.5s var(--sr-ease);
+  .sr-stat {
+    animation: sr-rise-in 0.4s var(--sr-ease) both;
   }
+
+  .sr-stat:nth-child(1) { animation-delay: 0.3s; }
+  .sr-stat:nth-child(2) { animation-delay: 0.36s; }
+  .sr-stat:nth-child(3) { animation-delay: 0.42s; }
+  .sr-stat:nth-child(4) { animation-delay: 0.48s; }
 }
 
 /* Small phones: slightly smaller cards (the headline already scales down to about 31px) */
@@ -658,12 +683,5 @@
 
   .sr-stat-label {
     font-size: 11.5px;
-  }
-}
-
-@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
-  .sr-js .sr-stat {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

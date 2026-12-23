@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aprit's portfolio</title>
+    <title>Arpit Garg | Performance Marketing and Lead Generation</title>
 
     
       <link
@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="css/Meetings.css">
     <link rel="stylesheet" href="css/MyTeam.css">
     <link rel="stylesheet" href="css/networking.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <script>document.documentElement.classList.add('sr-js');</script>
 
     <!-- Meta Pixel Code -->
 <script>
@@ -76,7 +78,7 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
       </p>
 
       <a
-        href="https://wa.me/6399005124?text=Hello%20I%20am%20interested%20in%20your%20services"
+        href="https://wa.me/916399005124?text=Hello%20I%20am%20interested%20in%20your%20services"
         target="_blank"
         rel="noopener noreferrer"
         class="wa-cta"
@@ -126,70 +128,65 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
     </nav>
 
     <!-- Hero Section -->
-<!-- Hero Section -->
-<div class="hero-container hero hero-home" id="home">
-  <div class="hero-content">
+<section class="sr-hero" id="home">
+  <div class="sr-hero-inner">
 
-    <!-- LEFT: TEXT -->
-    <div class="hero-text">
-      <span class="hero-eyebrow">RESULT-DRIVEN DIGITAL GROWTH</span>
-
-      <h1>
-       Scaling Brands with Data-Driven 
-        <span class="gradient-text"> Digital Marketing</span>
-       
-      </h1>
-
-          <p class="hero-desc">
-      <span class="highlight-gradient">Performance marketing, SEO & e-commerce</span> growth strategies built to convert.
-      We help <span class="highlight-audience">
-  ambitious brands, founders, coaches and consultants
-</span>
-
-      scale revenue through data-backed digital campaigns — not guesswork.
-    </p>
-
-
-      <!-- PREMIUM CTA BUTTON -->
-  <div class="dp-cta-wrapper">
-    <a href="contact.html" class="dp-cta-btn" id="dpContactBtn">
-      <span class="dp-cta-text">Book a Call</span>
-      <span class="dp-cta-arrow">→</span>
-    </a>
-  </div>
-
-
-      <!-- Micro Trust -->
-      <div class="hero-trust">
-        <span>✔ No sales pitch</span>
-        <span>✔ Actionable roadmap</span>
-        <span>✔ 100% growth</span>
-      </div>
+    <!-- Search bar (decoration only) -->
+    <div class="sr-search" aria-hidden="true">
+      <svg class="sr-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="M15.5 15.5L20 20"/>
+      </svg>
+      <span class="sr-search-text">who can get me more clients?</span><span class="sr-caret"></span>
     </div>
 
-    <!-- RIGHT: IMAGE -->
-    <div class="image-section">
-      <div class="image-container">
+    <!-- Photo in front of the circle -->
+    <div class="sr-photo">
+      <picture>
+        <source srcset="images/arpit-cutout.webp" type="image/webp">
+        <img src="images/arpit-cutout.png" width="438" height="640" alt="Arpit Garg, growth consultant" class="sr-photo-img" fetchpriority="high">
+      </picture>
+    </div>
 
-        <!-- Decorative glowing orbs -->
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
+    <!-- Result card -->
+    <div class="sr-card">
+      <p class="sr-card-site"><span class="sr-site-name">Arpit Garg</span> <span class="sr-site-sep">·</span> <span class="sr-site-role">Growth Consultant</span></p>
+      <h1 class="sr-title"><span class="sr-title-a">Turn Your Ad Budget</span> <span class="sr-title-b">Into Clients</span></h1>
+      <p class="sr-text">We help businesses generate quality leads and drive sales through strategic Meta Ads, Google Ads, conversion-focused landing pages and marketing automation.</p>
+      <p class="sr-text-m">Quality leads and sales through Meta Ads, Google Ads, landing pages and automation.</p>
 
-        <div class="image-wrapper">
-          <img src="images/Home_page_image_ARPITS.jpeg" width="1348" height="1348" alt="Arpit Garg – Growth Consultant" class="profile-image">
-        </div>
+      <!-- Results row: final numbers are in the HTML; js/hero.js counts up to them -->
+      <ul class="sr-stats">
+        <li class="sr-stat">
+          <span class="sr-stat-num" aria-hidden="true" data-count="4820" data-decimals="0" data-suffix="">4,820</span>
+          <span class="sr-visually-hidden">4,820</span>
+          <span class="sr-stat-label"><span>conversions</span> <span>in one month</span></span>
+        </li>
+        <li class="sr-stat">
+          <span class="sr-stat-num" aria-hidden="true" data-count="3.6" data-decimals="1" data-suffix="×">3.6×</span>
+          <span class="sr-visually-hidden">3.6×</span>
+          <span class="sr-stat-label"><span>more</span> <span>leads</span></span>
+        </li>
+        <li class="sr-stat">
+          <span class="sr-stat-num" aria-hidden="true" data-count="42" data-decimals="0" data-suffix="%">42%</span>
+          <span class="sr-visually-hidden">42%</span>
+          <span class="sr-stat-label"><span>lower cost</span> <span>per lead</span></span>
+        </li>
+        <li class="sr-stat">
+          <span class="sr-stat-num" aria-hidden="true" data-count="43" data-decimals="0" data-suffix="">43</span>
+          <span class="sr-visually-hidden">43</span>
+          <span class="sr-stat-label"><span>campaigns for</span> <span>one brand</span></span>
+        </li>
+      </ul>
 
-        <!-- Image Badge -->
-        <div class="image-badge">
-          <strong>Arpit Garg</strong>
-          <span>Growth Consultant</span>
-        </div>
-
+      <div class="sr-actions">
+        <a href="contact.html" class="sr-btn sr-btn-primary">Book a call →</a>
+        <a href="https://wa.me/916399005124?text=Hello%20I%20am%20interested%20in%20your%20services" target="_blank" rel="noopener noreferrer" class="sr-btn sr-btn-outline sr-btn-wa" aria-label="WhatsApp me"><i class="fab fa-whatsapp sr-wa-icon" aria-hidden="true"></i><span class="sr-wa-text">WhatsApp me</span></a>
       </div>
     </div>
 
   </div>
-</div>
+</section>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 
@@ -488,10 +485,7 @@ src="https://www.facebook.com/tr?id=1836448623697964&ev=PageView&noscript=1"
           <path fill="#4285F4" d="M3 12h18v2H3z"/>
           <path fill="#FBBC05" d="M3 7h18v2H3z"/>
         </svg>
-        <span>From 1–31 January 2025, Cutting Edge’s Google Ads delivered strong results with 24.3K clicks and 4.82K conversions on a spend of dh 13,000. The campaigns achieved an excellent cost per conversion of dh 2.69, reflecting efficient targeting and optimization. Traffic and conversions stayed stable throughout the month, showing healthy delivery without major fluctuations. Overall, the account is performing very well, combining high conversion volume with low cost, and is well-positioned for profitable scaling.
-
-Would you like me to make it even more report-style (bullet points, numbers highlighted) so it’s easier to present in a dashboard or client update?
-</span>
+        <span>From 1–31 January 2025, Cutting Edge’s Google Ads delivered strong results with 24.3K clicks and 4.82K conversions on a spend of dh 13,000. The campaigns achieved an excellent cost per conversion of dh 2.69, reflecting efficient targeting and optimization. Traffic and conversions stayed stable throughout the month, showing healthy delivery without major fluctuations. Overall, the account is performing very well, combining high conversion volume with low cost, and is well-positioned for profitable scaling.</span>
       </div>
     </div>
 
@@ -817,7 +811,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
     <!-- Services Grid -->
     <div class="services-grid">
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="whatsapp-marketing" data-animate>
         
         <img src="images/Watsapp_Services6.jpeg" width="1600" height="1600" loading="lazy" decoding="async" alt="WhatsApp Marketing">
         <div class="overlay">
@@ -826,7 +820,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="google-ads" data-animate>
         <img src="images/GoogleAds_Services2.jpeg" width="1600" height="1600" loading="lazy" decoding="async" alt="Google Ads">
         <div class="overlay">
           <h3>Google Ads</h3>
@@ -834,7 +828,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="facebook-ads" data-animate>
         <img src="images/Meta_Services1.jpeg" width="1600" height="1066" loading="lazy" decoding="async" alt="Facebook Ads">
         <div class="overlay">
           <h3>Facebook Ads</h3>
@@ -842,7 +836,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="landing-pages" data-animate>
         <img src="images/landingPage_services.jpg" width="736" height="736" loading="lazy" decoding="async" alt="Landing Page Design">
         <div class="overlay">
           <h3>Landing Page Design</h3>
@@ -850,7 +844,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="automation" data-animate>
         <img src="images/lp.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Automation">
         <div class="overlay">
           <h3>Automation</h3>
@@ -858,7 +852,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="seo" data-animate>
         <img src="images/SEO_Services5.jpeg" width="1066" height="1600" loading="lazy" decoding="async" alt="SEO">
         <div class="overlay">
           <h3>SEO</h3>
@@ -866,7 +860,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="social-media" data-animate>
         <img src="images/SocialMEdiaMarketing.jpeg" width="1500" height="1000" loading="lazy" decoding="async" alt="Social Media Marketing">
         <div class="overlay">
           <h3>Social Media Marketing</h3>
@@ -874,7 +868,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
         </div>
       </div>
 
-      <div class="service-card" data-animate>
+      <div class="service-card" id="ecommerce" data-animate>
         <img src="images/ecommerce.jpg" width="736" height="488" loading="lazy" decoding="async" alt="E-commerce Solutions">
         <div class="overlay">
           <h3>E-commerce Solutions</h3>
@@ -1107,9 +1101,9 @@ Would you like me to make it even more report-style (bullet points, numbers high
                     </p>
 
                       <div class="footer-social">
-          <a href="https://www.instagram.com/optimizewitharpit?igsh=bDFqc2FramM1cGhp&utm_source=qrMy Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="  https://www.facebook.com/share/18RNudimSj/?mibextid=wwXIfr My Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.linkedin.com/in/arpit-garg-0a4019196?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_appMy LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/optimizewitharpit?igsh=bDFqc2FramM1cGhp&utm_source=qr" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/18RNudimSj/?mibextid=wwXIfr" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/in/arpit-garg-0a4019196?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         </div>
                 </div>
 
@@ -1141,7 +1135,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
 
             <!-- BOTTOM -->
             <div class="neo-footer-bottom">
-                <p>© <span id="footerYear"></span> DigitalPro · Built with passion ⚡</p>
+                <p>© <span id="footerYear"></span> OptimizeWithArpit · Built with passion ⚡</p>
             </div>
 
         </footer>
@@ -1162,6 +1156,7 @@ Would you like me to make it even more report-style (bullet points, numbers high
     <script src="js/MyTeam.js"></script>
     <script src="js/networking.js"></script>
     <script src="js/reveal.js"></script>
+    <script src="js/hero.js"></script>
 
 </body>
 </html>

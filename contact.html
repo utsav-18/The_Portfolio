@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | DigitalPro</title>
+    <title>Contact Us | OptimizeWithArpit</title>
 
     <!-- MAIN SITE CSS -->
     <link rel="stylesheet" href="css/homePage.css">
@@ -163,7 +163,7 @@
 
 <!-- NAVBAR -->
 <nav>
-    <div class="logo">DigitalPro</div>
+    <div class="logo">OptimizeWithArpit</div>
     <ul class="nav-links" id="navLinks">
         <li><a href="index.html#home">Home</a></li>
         <li><a href="index.html#case-studies">Case Study</a></li>
@@ -239,12 +239,22 @@ document.addEventListener("DOMContentLoaded", function () {
       this.value = this.value.replace(/[^0-9]/g, "");
   });
 
+  /* TODAY'S DATE (YYYY-MM-DD, local time) — the form has no date field */
+  function todayISO() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
   /* FORM SUBMIT */
-  document.getElementById("contactForm").addEventListener("submit", function(e) {
+  const form = document.getElementById("contactForm");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async function(e) {
       e.preventDefault();
 
       const payload = {
-          "Date": document.getElementById("date").value,
+          "Date": todayISO(),
           "Name": document.getElementById("name").value.trim(),
           "Email": document.getElementById("email").value.trim(),
           "Phone no": document.getElementById("phone").value.trim(),
@@ -262,21 +272,28 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
       }
 
-      /* GOOGLE SHEET SUBMIT */
-      fetch("https://script.google.com/macros/s/AKfycbzEhAPVkYhMHYWGbfCQTU-8e36Z8iXOfYXaQN84Y6xBCpUnnUbx-v7qh95coDWNWMq7/exec", {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-      });
+      /* GOOGLE SHEET SUBMIT: wait for it before going to Calendly */
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+          await fetch("https://script.google.com/macros/s/AKfycbzEhAPVkYhMHYWGbfCQTU-8e36Z8iXOfYXaQN84Y6xBCpUnnUbx-v7qh95coDWNWMq7/exec", {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+          });
+      } catch (err) {
+          alert("Sorry, your details could not be sent. Please check your internet connection and try again.");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit";
+          return;
+      }
 
       alert("Form submitted successfully ✅\nRedirecting to schedule your meeting...");
 
-      document.getElementById("contactForm").reset();
-
-      setTimeout(() => {
-          window.location.href = CALENDLY_URL;
-      }, 800);
+      form.reset();
+      window.location.href = CALENDLY_URL;
   });
 
 });

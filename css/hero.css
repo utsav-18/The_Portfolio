@@ -1,0 +1,652 @@
+/* =====================================================
+   HOME HERO (search-result style)
+   Loaded last. All classes start with "sr-".
+   The rules up to "Phones" are shared, with desktop settings in the
+   769px+ block; phones (768px and down) get their own layout at the end.
+   Motion: js/hero.js types the search text (1.2s), then adds .sr-in,
+   which fades the photo (and on desktop the card) in, moving up 24px.
+   Without JS (no .sr-js on <html>) everything is simply shown.
+   ===================================================== */
+
+.sr-hero {
+  --sr-orange: #FF8C00;
+  --sr-orange-2: #FF4500;
+  --sr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  z-index: 1;
+  background: #050505;
+  overflow: clip;
+  color: #ffffff;
+}
+
+.sr-hero-inner {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* ---------- Search bar ---------- */
+.sr-search {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 20px;
+  background: #141414;
+  border: 1.5px solid var(--sr-orange);
+  border-radius: 999px;
+  font-size: 16px;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sr-search-icon {
+  flex: none;
+  margin-right: 12px;
+  color: var(--sr-orange);
+}
+
+.sr-search-text {
+  min-width: 0;
+}
+
+.sr-caret {
+  flex: none;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 2px;
+  background: var(--sr-orange);
+  animation: sr-blink 1s steps(1) infinite;
+}
+
+@keyframes sr-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Photo + circle ---------- */
+.sr-photo {
+  position: relative;
+  z-index: 1;
+}
+
+/* Circle sits behind the head: slightly wider than the photo, centred on
+   his head (which is left of the image centre) and starting just above it. */
+.sr-photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -17.5%;
+  width: 125%;
+  aspect-ratio: 1;
+  margin-top: -7%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sr-orange) 0%, var(--sr-orange-2) 100%);
+}
+
+.sr-photo picture {
+  display: block;
+}
+
+.sr-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Result card ---------- */
+.sr-card {
+  position: relative;
+  z-index: 2;
+  background: #121212;
+  border: 1px solid #33230F;
+  border-radius: 22px;
+}
+
+.sr-card-site {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #8a8f98;
+  text-wrap: balance;
+}
+
+/* Higher specificity than any global h1 rule */
+.sr-hero .sr-title {
+  margin: 0 0 10px;
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--sr-orange);
+  text-align: left;
+  text-shadow: none;
+  text-wrap: balance;
+}
+
+.sr-text {
+  margin: 0 0 16px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: #CBD5E1;
+  text-wrap: pretty;
+}
+
+/* Shorter paragraph and WhatsApp icon are for phones only */
+.sr-text-m,
+.sr-wa-icon {
+  display: none;
+}
+
+/* ---------- Results row ---------- */
+.sr-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));   /* fixed columns: counting never moves anything */
+  gap: 12px 16px;
+  margin: 0 0 16px;
+  padding: 12px 0;
+  list-style: none;
+  border-top: 1px solid #33230F;
+  border-bottom: 1px solid #33230F;
+}
+
+.sr-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sr-stat-num {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sr-stat-label {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #A3A3A3;
+}
+
+/* Read by screen readers only (the animated number is hidden from them) */
+.sr-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--hover-duration, 0.25s) var(--sr-ease),
+    background-color var(--hover-duration, 0.25s) ease,
+    border-color var(--hover-duration, 0.25s) ease;
+}
+
+.sr-btn-primary {
+  background: var(--sr-orange);
+  color: #111111;
+}
+
+.sr-btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--sr-orange);
+  color: #ffffff;
+}
+
+.sr-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sr-btn-primary:hover {
+  background: #ff9a1f;
+}
+
+.sr-btn-outline:hover {
+  background: rgba(255, 140, 0, 0.1);
+}
+
+.sr-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ---------- Load animation (only when JS runs) ---------- */
+.sr-js .sr-hero:not(.sr-typing):not(.sr-in) .sr-search-text {
+  opacity: 0;
+}
+
+.sr-js .sr-photo,
+.sr-js .sr-card {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.sr-js .sr-hero.sr-in .sr-photo,
+.sr-js .sr-hero.sr-in .sr-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s var(--sr-ease),
+    transform 0.7s var(--sr-ease);
+}
+
+/* Safety net: if hero.js never runs, show everything after 4s */
+.sr-js .sr-search-text,
+.sr-js .sr-photo,
+.sr-js .sr-card {
+  animation: sr-show 0s linear 4s forwards;
+}
+
+@keyframes sr-show {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-js .sr-search-text,
+  .sr-js .sr-photo,
+  .sr-js .sr-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sr-caret {
+    animation: none;
+  }
+}
+
+/* ---------- Floating WhatsApp button: hidden on phones while the hero shows ---------- */
+@media (max-width: 768px) {
+  .wa-widget {
+    transition:
+      opacity 0.3s var(--ease-out-soft, ease),
+      transform 0.3s var(--ease-out-soft, ease),
+      visibility 0.3s;
+  }
+
+  .sr-js:not(.sr-past-hero) .wa-widget {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+}
+
+/* ---------- Desktop: 769px and up ---------- */
+@media (min-width: 769px) {
+  .sr-hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    padding: var(--header-offset, 69px) clamp(28px, 4vw, 48px) 0;
+  }
+
+  .sr-hero-inner {
+    flex: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, min(482px, 50%)) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      ".      photo"
+      "search photo"
+      "card   photo"
+      ".      photo";
+    column-gap: clamp(28px, 5vw, 72px);
+  }
+
+  .sr-search {
+    grid-area: search;
+    height: 64px;
+    padding: 0 26px;
+    font-size: 22px;
+  }
+
+  .sr-search-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 14px;
+  }
+
+  .sr-card {
+    grid-area: card;
+    margin: 22px 0 48px;
+    padding: 32px;
+  }
+
+  .sr-card-site {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .sr-hero .sr-title {
+    font-size: clamp(32px, 3.6vw, 40px);   /* 40px keeps the headline on two lines in the card */
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .sr-text {
+    font-size: 17px;
+    margin-bottom: 20px;
+  }
+
+  .sr-stats {
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px 0;
+  }
+
+  .sr-stat-num {
+    font-size: clamp(24px, 2.1vw, 30px);
+  }
+
+  .sr-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sr-btn {
+    padding: 0 clamp(16px, 1.6vw, 22px);
+  }
+
+  /* Large photo on the right, standing on the bottom edge of the hero.
+     Width follows the column, the screen height and a cap (the source is 438x640). */
+  .sr-photo {
+    grid-area: photo;
+    align-self: end;
+    justify-self: center;
+    margin-top: 0;
+    width: min(
+      calc(100% / 1.32),
+      calc((100svh - var(--header-offset, 69px) - 40px) * 0.684 * 0.95),
+      530px
+    );
+  }
+}
+
+/* Narrow tablets: the card is too narrow for both buttons on one line,
+   so they wrap and share the width evenly */
+@media (min-width: 769px) and (max-width: 900px) {
+  .sr-card {
+    padding: 26px 22px;
+  }
+
+  .sr-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* =====================================================
+   PHONES (768px and down)
+   Search bar, two-colour headline, photo in front of the circle with four
+   number cards around it, and a bottom panel with the buttons.
+   --pw is the photo width. It shrinks with the screen height first (so
+   everything from the search bar to the buttons fits on one screen), then
+   with the width. The circle, the card positions and the panel overlap are
+   all shares of it.
+   ===================================================== */
+@media (max-width: 768px) {
+  .sr-hero {
+    --sr-fixed: 420px;   /* height of everything except the photo area, plus a little spare */
+    --pw: min(69vw, 300px, calc((100vh - var(--sr-fixed)) / 1.29));
+    padding: calc(var(--header-offset, 59px) + 8px) 0 0;
+  }
+
+  @supports (height: 100svh) {
+    .sr-hero {
+      --pw: min(69vw, 300px, calc((100svh - var(--sr-fixed)) / 1.29));
+    }
+  }
+
+  .sr-hero-inner {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 20px;
+    /* search, headline, photo area, panel: name, paragraph, buttons */
+    grid-template-rows: auto auto auto auto auto auto;
+    max-width: 480px;
+  }
+
+  /* The card's pieces join the grid; the panel background is drawn below */
+  .sr-card {
+    display: contents;
+  }
+
+  .sr-search {
+    grid-column: 2;
+    grid-row: 1;
+    height: 48px;
+  }
+
+  .sr-hero .sr-title {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 16px 0 0;
+    font-size: clamp(26px, 8.7vw, 35px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .sr-title-a,
+  .sr-title-b {
+    display: block;
+  }
+
+  .sr-title-a {
+    color: #ffffff;
+  }
+
+  /* ---------- Photo area ---------- */
+  /* Stands on the panel: its lowest 0.221 x width sits behind the panel */
+  .sr-photo {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: end;
+    justify-self: center;
+    width: var(--pw);
+    margin: calc(20px + var(--pw) * 0.05) 0 calc(var(--pw) * -0.221);
+    translate: 3.6% 0;   /* puts his head, not the image, in the middle */
+  }
+
+  /* 330px circle at a 276px photo, centred on his head, starting just above it */
+  .sr-photo::before {
+    left: -13.3%;
+    width: 119.6%;
+    margin-top: -5%;
+  }
+
+  /* ---------- Number cards around him ---------- */
+  .sr-stats {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: end;
+    position: relative;
+    z-index: 4;
+    height: calc(var(--pw) * 1.24);   /* same box as the visible photo */
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .sr-stat {
+    position: absolute;
+    gap: 2px;
+    width: max-content;
+    padding: 9px 13px;
+    background: #ffffff;
+    border-radius: 14px;
+  }
+
+  .sr-stat:nth-child(1) { left: 14px;  top: calc(var(--pw) * 0.196); }  /* beside his face */
+  .sr-stat:nth-child(2) { right: 16px; top: calc(var(--pw) * 0.094); }  /* right, a little higher */
+  .sr-stat:nth-child(3) { left: 14px;  top: calc(var(--pw) * 0.84); }   /* over his left arm */
+  .sr-stat:nth-child(4) { right: 16px; top: calc(var(--pw) * 0.746); }  /* over his right arm */
+
+  .sr-stat-num {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+    color: #111111;
+  }
+
+  .sr-stat-label {
+    font-size: 12px;
+    line-height: 1.25;
+    color: #444444;
+  }
+
+  .sr-stat-label > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* ---------- Bottom panel ---------- */
+  .sr-hero-inner::after {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 4 / 7;
+    z-index: 2;
+    background: #121212;
+    border-top: 1px solid #3A2A14;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .sr-card-site,
+  .sr-text-m,
+  .sr-actions {
+    grid-column: 2;
+    z-index: 3;
+  }
+
+  .sr-card-site {
+    grid-row: 4;
+    margin: 20px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sr-orange);
+  }
+
+  .sr-site-name {
+    color: #ffffff;
+  }
+
+  .sr-site-sep,
+  .sr-text {
+    display: none;
+  }
+
+  .sr-text-m {
+    display: block;
+    grid-row: 5;
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #CBD5E1;
+    text-wrap: balance;
+  }
+
+  .sr-actions {
+    grid-row: 6;
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .sr-btn {
+    min-height: 56px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .sr-btn-primary {
+    flex: 1 1 auto;
+  }
+
+  .sr-btn-wa {
+    flex: none;
+    width: 56px;
+    padding: 0;
+  }
+
+  .sr-wa-text {
+    display: none;
+  }
+
+  .sr-wa-icon {
+    display: block;
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  /* ---------- Cards appear one by one after the photo (js/hero.js adds .sr-stat-in) ---------- */
+  .sr-js .sr-stat {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: sr-show 0s linear 4.5s forwards;   /* safety net if the script never runs */
+  }
+
+  .sr-js .sr-stat.sr-stat-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.5s var(--sr-ease),
+      transform 0.5s var(--sr-ease);
+  }
+}
+
+/* Small phones: slightly smaller cards (the headline already scales down to about 31px) */
+@media (max-width: 375px) {
+  .sr-stat {
+    padding: 8px 11px;
+  }
+
+  .sr-stat-num {
+    font-size: 19px;
+  }
+
+  .sr-stat-label {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .sr-js .sr-stat {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

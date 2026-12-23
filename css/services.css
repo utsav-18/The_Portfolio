@@ -45,6 +45,11 @@
     box-shadow var(--hover-duration) var(--ease-out-soft);
 }
 
+/* Services dropdown targets (#seo, #google-ads ...): stop a little below the fixed navbar */
+.service-card[id] {
+  scroll-margin-top: calc(var(--header-offset) + 24px);
+}
+
 /* IMAGE */
 .service-card img {
   width: 100%;

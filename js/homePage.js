@@ -18,6 +18,12 @@ document.querySelectorAll('.nav-links a').forEach(link => {
 
         const href = link.getAttribute('href');
 
+        // Any tap on a menu link closes the mobile menu (links like "index.html#home" included)
+        if (menuToggle && navLinks) {
+            menuToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+
         if (!href || !href.startsWith('#')) {
             return;
         }
